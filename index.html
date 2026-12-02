@@ -1,0 +1,1260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#09090b">
+  <meta name="description" content="CineMax by KR KHAN — Discover Indian & Hollywood movies and series. All Rights Reserved.">
+  <meta name="author" content="KR KHAN">
+  <title>CineMax by KR KHAN — Feel Every Story</title>
+  <link rel="preconnect" href="https://image.tmdb.org">
+  <link rel="preconnect" href="https://api.themoviedb.org">
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#09090b;--panel:#121216;--panel2:#1a1a20;--red:#e50924;--red2:#ff344b;--text:#f7f7fa;--muted:#9999a5;--line:rgba(255,255,255,.09);--gold:#f5c451}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:86px;background:var(--bg)}
+body{min-height:100vh;background:linear-gradient(180deg,#0c0b10 0,#09090b 42rem);color:var(--text);font-family:'DM Sans',Arial,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button,input,a{font:inherit}button{color:inherit;cursor:pointer}a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
+.ambient{position:fixed;pointer-events:none;z-index:-1;filter:blur(90px);opacity:.14;border-radius:50%}.ambient-one{width:320px;height:320px;background:#b50925;top:15%;left:-230px}.ambient-two{width:300px;height:300px;background:#5a1d76;right:-230px;top:52%}
+.topbar{height:72px;padding:0 max(4.5%,calc((100% - 1440px)/2));display:flex;align-items:center;gap:32px;position:sticky;top:0;z-index:50;background:rgba(9,9,11,.84);backdrop-filter:blur(22px);border-bottom:1px solid rgba(255,255,255,.055)}
+.brand{display:inline-flex;align-items:center;gap:9px;font-family:Manrope,sans-serif;font-weight:900;font-size:23px;letter-spacing:-1.1px;white-space:nowrap}.brand-mark{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:linear-gradient(145deg,#ff344b,#a50018);font-size:18px;color:white;box-shadow:0 5px 18px #e5092440}.brand-accent{color:var(--red2)}
+.brand-lockup{display:flex;align-items:center;gap:10px;flex:0 0 auto}.brand-owner{font-family:Manrope,sans-serif;font-size:8px;letter-spacing:1.65px;font-weight:800;color:#d8b879;border-left:1px solid #ffffff24;padding-left:10px;line-height:1.35}.brand-owner span{display:block;color:#85818a;font-size:7px;letter-spacing:1.35px;font-weight:700;margin-top:2px}
+.footer-credit{color:#d8b879!important;font-size:10px!important;letter-spacing:1.8px;font-weight:800;text-transform:uppercase;margin:9px 0 12px!important}.footer-branding{color:#888894;font-size:10px;letter-spacing:.4px;margin-top:12px}
+.desktop-nav{display:flex;align-items:center;gap:18px;flex:1 1 auto;min-width:0;overflow:hidden}.nav-link{font-size:12.5px;color:#a8a8b1;font-weight:600;transition:.2s;position:relative;background:none;border:0;padding:6px 0;white-space:nowrap}.nav-link:hover,.nav-link.active{color:#fff}.nav-link.active:after{content:"";position:absolute;height:2px;width:17px;background:var(--red);bottom:-6px;left:0;border-radius:2px}
+.top-actions{display:flex;align-items:center;gap:13px;flex:0 0 auto}.icon-btn{width:39px;height:39px;border:0;background:transparent;color:#eee;font-size:29px;line-height:1}.profile-btn{width:34px;height:34px;border:1px solid #71303a;background:linear-gradient(145deg,#3a1119,#171014);border-radius:50%;font-size:10px;font-weight:900;color:#ffb9c1}
+.hero-shell{height:min(69vw,650px);min-height:430px;max-height:680px;position:relative;overflow:hidden;background:#151116}
+.hero-slider,.hero-slide{position:absolute;inset:0}.hero-slide{background-size:cover;background-position:center 25%;opacity:0;transition:opacity .8s ease;display:flex;align-items:flex-end}.hero-slide.active{opacity:1}.hero-slide:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,7,9,.96) 0%,rgba(7,7,9,.74) 34%,rgba(7,7,9,.12) 76%),linear-gradient(0deg,#09090b 0%,transparent 48%,rgba(0,0,0,.15) 100%)}
+.hero-copy{position:relative;z-index:2;width:min(590px,55%);padding:0 0 100px max(5%,calc((100% - 1320px)/2));animation:copyIn .65s ease}.hero-copy .eyebrow{color:#ff6677;font-size:10px;font-weight:800;letter-spacing:3px}.hero-copy h1{font-family:Manrope,sans-serif;font-size:clamp(37px,5.3vw,72px);line-height:1.04;letter-spacing:-3px;margin:15px 0 13px;font-weight:800;text-shadow:0 4px 30px #0008}.hero-meta{display:flex;align-items:center;gap:12px;color:#d1d1d6;font-size:12px;margin-bottom:14px}.hero-meta .rating{color:var(--gold);font-weight:800}.hero-copy p{font-size:14px;line-height:1.7;color:#d0cfd4;max-width:480px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.hero-actions{display:flex;gap:11px;margin-top:23px}.hero-btn{height:44px;padding:0 20px;border:0;border-radius:7px;display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:12px;transition:.2s}.hero-btn.primary{background:#f5f5f7;color:#111}.hero-btn.secondary{background:rgba(255,255,255,.15);color:#fff;backdrop-filter:blur(10px)}.hero-btn:hover{transform:translateY(-2px)}.hero-bottom-fade{position:absolute;bottom:0;left:0;right:0;height:90px;background:linear-gradient(transparent,var(--bg));pointer-events:none}.slider-arrow{position:absolute;z-index:5;top:48%;width:40px;height:54px;border:1px solid #ffffff30;background:#09090b70;backdrop-filter:blur(8px);border-radius:9px;color:#fff;font-size:30px;opacity:.0;transition:.2s}.hero-shell:hover .slider-arrow{opacity:1}.slider-prev{left:18px}.slider-next{right:18px}.slider-dots{position:absolute;z-index:6;bottom:39px;left:max(5%,calc((100% - 1320px)/2));display:flex;gap:7px}.slider-dot{width:7px;height:7px;border:0;border-radius:10px;background:#ffffff65;transition:.25s}.slider-dot.active{width:24px;background:var(--red2)}
+.hero-fallback{position:absolute;inset:0;display:flex;align-items:flex-end;background:radial-gradient(ellipse at 70% 30%,#591322,#171016 45%,#09090b 80%)}.hero-fallback .hero-copy{padding-bottom:110px}
+.page-width{width:min(1320px,91%);margin-left:auto;margin-right:auto}.quick-strip{display:flex;gap:9px;overflow-x:auto;padding:21px 0 4px;scrollbar-width:none}.quick-strip::-webkit-scrollbar{display:none}.quick-chip{flex:none;border:1px solid var(--line);border-radius:30px;padding:9px 17px;background:#141419;color:#bcbcc5;font-size:11px;font-weight:700;transition:.2s}.quick-chip.selected,.quick-chip:hover{background:#311018;border-color:#8e1c30;color:#fff}
+.search-panel{display:none;padding:24px 0 4px}.search-panel.open{display:block}.search-box{height:50px;max-width:650px;border:1px solid #34343c;background:#141419;border-radius:10px;display:flex;align-items:center;padding:0 15px;gap:12px}.search-symbol{font-size:27px;color:#999}.search-box input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font-size:14px}.search-box input::placeholder{color:#777}.search-box button{border:0;background:none;color:#aaa;font-size:23px}.search-hint{color:#777;font-size:11px;margin-top:8px}
+.content-section{padding-top:37px;scroll-margin-top:86px}.section-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:17px;gap:15px}.section-kicker{display:block;color:#e64b60;font-size:9px;font-weight:800;letter-spacing:2px;margin-bottom:6px}.section-heading h2{font-family:Manrope,sans-serif;font-size:clamp(19px,2vw,25px);letter-spacing:-.7px}.section-count{color:#888;font-size:11px}.rail-controls{display:flex;gap:7px}.rail-arrow{width:31px;height:31px;border-radius:50%;border:1px solid #37373e;background:#17171c;color:#eee;font-size:22px;line-height:1}.rail-arrow:hover{background:#34101a;border-color:#8d2435}
+.rail-wrap{position:relative}.poster-rail{display:flex;gap:15px;overflow-x:auto;scroll-behavior:smooth;padding:2px 2px 13px;scrollbar-width:none;overscroll-behavior-x:contain}.poster-rail::-webkit-scrollbar{display:none}
+.poster-card{position:relative;flex:0 0 clamp(130px,14vw,178px);min-width:0;text-align:left;border:0;background:transparent;color:#fff;cursor:pointer}
+.poster-image-wrap{position:relative;aspect-ratio:2/3;border-radius:10px;overflow:hidden;background:#1b1b21;box-shadow:0 7px 20px #0006}
+.poster-image{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s ease,filter .35s}
+.poster-card:hover .poster-image{transform:scale(1.055);filter:brightness(.72)}
+.poster-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:.25s}.poster-card:hover .poster-overlay{opacity:1}
+.play-circle{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#e50924;color:white;font-size:17px;box-shadow:0 5px 20px #e5092460}
+.poster-rating{position:absolute;left:7px;top:7px;padding:4px 6px;border-radius:4px;background:#09090bd9;color:#f5c451;font-size:9px;font-weight:800}
+.poster-lang{position:absolute;left:7px;bottom:7px;max-width:calc(100% - 14px);padding:3px 7px;border-radius:4px;background:#09090bcc;color:#c9c9d2;font-size:8px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.poster-lang.hollywood-badge{background:linear-gradient(135deg,#2563eb,#1e40af);color:#fff}
+.poster-lang.dubbed-badge{background:linear-gradient(135deg,#9333ea,#6b21a8);color:#fff}
+/* Dual-tag row: English badge + Hindi Dubbed tag side by side at bottom-left */
+.poster-tags{position:absolute;left:7px;bottom:7px;right:7px;display:flex;flex-wrap:wrap;gap:4px;max-width:calc(100% - 14px)}
+.poster-tags .poster-lang{position:static;left:auto;bottom:auto;max-width:100%}
+.watch-toggle{position:absolute;right:7px;top:7px;width:27px;height:27px;border-radius:50%;border:1px solid #ffffff60;background:#09090bd9;color:white;font-size:16px;line-height:1;z-index:2}.watch-toggle.saved{background:var(--red);border-color:var(--red)}
+.poster-title{display:block;margin:9px 1px 3px;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.poster-sub{display:block;margin:0 1px;color:#85858f;font-size:10px}
+.poster-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 15px}.poster-grid .poster-card{width:100%;flex:auto}.empty-note{color:#92929b;font-size:12px;padding:14px 0;grid-column:1/-1}
+.genre-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:11px}.genre-tile{min-height:82px;border:1px solid #343039;border-radius:10px;background:linear-gradient(135deg,#21151b,#131318);text-align:left;padding:15px;color:#f5edf0;font-weight:800;font-size:14px;display:flex;align-items:end;justify-content:space-between;transition:.2s}.genre-tile span{color:#e64b60}.genre-tile:hover{border-color:#a52b42;transform:translateY(-3px)}
+.skeleton-card{flex:0 0 clamp(130px,14vw,178px);aspect-ratio:2/3;border-radius:10px;background:linear-gradient(100deg,#17171c 25%,#25252c 40%,#17171c 60%);background-size:200% 100%;animation:shimmer 1.5s infinite}
+@keyframes shimmer{to{background-position:-200% 0}}@keyframes copyIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.site-footer{margin-top:65px;padding:34px 5% 105px;border-top:1px solid var(--line);text-align:center;background:#08080a}.footer-brand{justify-content:center;font-size:19px}.footer-brand .brand-mark{width:25px;height:25px;font-size:15px}.site-footer p{color:#b8b8c0;font-size:12px;margin:12px 0}.site-footer small{display:block;color:#666672;font-size:10px;line-height:1.6}
+.mobile-nav{display:none}
+.loading-state{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:14px;padding:40px 0}
+.spinner{width:38px;height:38px;border:3px solid #ffffff18;border-top-color:var(--red2);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-state p{color:#999;font-size:12px;font-weight:600}
+.category-row{display:flex;gap:9px;overflow-x:auto;padding:6px 0 10px;scrollbar-width:none;margin-bottom:4px}.category-row::-webkit-scrollbar{display:none}.cat-chip{flex:none;border:1px solid var(--line);border-radius:24px;padding:8px 15px;background:#141419;color:#bcbcc5;font-size:11px;font-weight:700;transition:.2s}.cat-chip.selected,.cat-chip:hover{background:#311018;border-color:#8e1c30;color:#fff}
+.upcoming-badge{position:absolute;right:7px;bottom:7px;padding:4px 7px;border-radius:4px;background:linear-gradient(135deg,#e50924,#a50018);color:#fff;font-size:8px;font-weight:800;letter-spacing:.4px;box-shadow:0 3px 10px #e5092450}
+.release-day-badge{position:absolute;left:7px;top:7px;padding:5px 8px;border-radius:5px;background:linear-gradient(135deg,#16a34a,#087443);color:#fff;font-size:8px;font-weight:900;letter-spacing:.5px;box-shadow:0 3px 12px #16a34a55}
+.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:22px}.hidden{display:none!important}.modal-backdrop{position:absolute;inset:0;background:#000d;backdrop-filter:blur(10px)}.toast{position:fixed;z-index:150;bottom:28px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#f4f4f6;color:#111;padding:11px 17px;border-radius:9px;font-size:12px;font-weight:700;box-shadow:0 8px 30px #0008;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:1100px){.poster-card{flex-basis:170px}.poster-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:1100px){.desktop-nav{gap:13px}.nav-link{font-size:12px}}
+@media(max-width:900px){.topbar{gap:18px}.desktop-nav{gap:11px}.nav-link{font-size:11.5px}.poster-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.genre-grid{grid-template-columns:repeat(3,1fr)}.hero-copy{width:65%}}
+@media(max-width:820px){.desktop-nav{display:none}}
+@media(max-width:650px){html{scroll-padding-top:65px}.topbar{height:59px;padding:0 4.5%;justify-content:space-between;gap:12px}.brand{font-size:21px}.brand-mark{width:26px;height:26px}.brand-owner{display:none}.top-actions{margin-left:auto}.icon-btn{font-size:27px}.profile-btn{width:31px;height:31px}.hero-shell{height:590px;min-height:0;max-height:76vh}.hero-slide{background-position:60% center}.hero-slide:before{background:linear-gradient(0deg,#09090b 0%,rgba(9,9,11,.8) 23%,rgba(9,9,11,.06) 100%),linear-gradient(90deg,rgba(9,9,11,.55),transparent)}.hero-copy{width:100%;padding:0 6% 78px}.hero-copy h1{font-size:43px;letter-spacing:-1.9px;margin:10px 0}.hero-copy p{font-size:12px;max-width:95%;-webkit-line-clamp:2}.hero-copy .eyebrow{font-size:9px}.hero-meta{font-size:10px;margin-bottom:9px}.hero-actions{margin-top:16px}.hero-btn{height:40px;padding:0 15px;font-size:11px}.slider-arrow{display:none}.slider-dots{left:6%;bottom:30px}.hero-bottom-fade{height:65px}.page-width{width:91%}.quick-strip{padding-top:15px;gap:7px}.quick-chip{padding:8px 13px;font-size:10px}.content-section{padding-top:29px;scroll-margin-top:65px}.section-heading{margin-bottom:13px}.section-heading h2{font-size:19px}.section-kicker{font-size:8px}.rail-controls{display:none}.poster-rail{gap:11px;margin-right:-4.5%;padding-right:5%}.poster-card,.skeleton-card{flex-basis:116px}.poster-title{font-size:11px;margin-top:7px}.poster-sub{font-size:9px}.poster-rating{font-size:8px}.watch-toggle{width:25px;height:25px}.poster-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px}.poster-grid .poster-card{width:100%}.genre-grid{grid-template-columns:repeat(2,1fr);gap:8px}.genre-tile{min-height:68px;font-size:12px;padding:12px}.search-panel{padding-top:18px}.search-box{height:46px}.site-footer{padding-bottom:105px}.mobile-nav{position:fixed;z-index:60;bottom:0;left:0;right:0;height:66px;padding:7px 4% max(7px,env(safe-area-inset-bottom));display:flex;justify-content:space-around;align-items:center;background:rgba(13,13,17,.94);backdrop-filter:blur(20px);border-top:1px solid #ffffff12}.mobile-nav-link{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:49px;color:#85858f;background:none;border:0;padding:0}.mobile-nav-link span{font-size:21px;line-height:1.1}.mobile-nav-link small{font-size:9px;font-weight:700}.mobile-nav-link.active{color:#ff5268}.toast{bottom:80px;max-width:90%;white-space:nowrap}}
+@media(max-width:360px){.hero-shell{height:540px}.hero-copy h1{font-size:37px}.poster-card,.skeleton-card{flex-basis:105px}.poster-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Detail modal styles */
+.modal { padding:clamp(10px,3vw,28px); isolation:isolate; }
+.modal-backdrop { background:rgba(3,3,7,.84); backdrop-filter:blur(14px) saturate(125%); -webkit-backdrop-filter:blur(14px) saturate(125%); }
+.modal-card {
+  position:relative; z-index:1; width:min(940px,100%); max-height:min(92dvh,900px); padding:0; overflow:auto;
+  overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#555 #17171d;
+  background:linear-gradient(145deg,#17171f 0%,#101015 100%);
+  border:1px solid rgba(255,255,255,.12); border-radius:22px;
+  box-shadow:0 35px 110px rgba(0,0,0,.72),0 0 0 1px rgba(255,255,255,.025) inset;
+  animation:cinemaxModalIn .28s cubic-bezier(.2,.8,.2,1); contain:layout paint;
+}
+@keyframes cinemaxModalIn { from { opacity:0; transform:translateY(18px) scale(.985) } to { opacity:1; transform:translateY(0) scale(1) } }
+.modal-close { position:sticky; top:14px; float:right; margin:14px 14px -52px 0; width:42px; height:42px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.2); border-radius:50%; background:rgba(12,12,18,.72); color:#fff; font-size:27px; line-height:1; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow:0 5px 22px #0007; transition:background .2s,transform .2s; }
+.modal-close:hover { background:#e50924; transform:rotate(90deg); }
+.detail-experience { color:#fff; }
+.detail-hero { position:relative; min-height:390px; margin:0; padding:clamp(28px,5vw,54px); background-color:#20202a; background-size:cover; background-position:center 28%; display:flex; align-items:flex-end; isolation:isolate; }
+.detail-hero-shade { position:absolute; z-index:0; inset:0; background:linear-gradient(0deg,#111117 0%,rgba(13,13,19,.78) 25%,rgba(10,10,15,.14) 100%),linear-gradient(90deg,rgba(8,8,13,.88) 0%,rgba(8,8,13,.42) 58%,rgba(8,8,13,.1) 100%); }
+.detail-hero-content { position:relative; z-index:1; max-width:690px; padding:48px 0 0; }
+.detail-kicker { display:inline-flex; align-items:center; gap:9px; color:#ff8997; font-size:9px; font-weight:900; letter-spacing:2.6px; }
+.detail-kicker-dot { width:7px; height:7px; border-radius:50%; background:#ef334c; box-shadow:0 0 14px #ef334c; }
+.detail-hero h2 { max-width:700px; margin:13px 0 15px; font-size:clamp(30px,5.3vw,54px); line-height:1.04; letter-spacing:-1.7px; text-wrap:balance; text-shadow:0 5px 24px #000a; }
+.detail-meta { display:flex; flex-wrap:wrap; align-items:center; gap:10px 15px; font-size:11px; color:#e1e1e7; }
+.detail-meta > span:not(:first-child):before { content:""; display:inline-block; width:3px; height:3px; margin:0 10px 2px 0; border-radius:50%; background:#8b8b96; }
+.detail-meta .detail-rating { color:#ffd36a; font-size:14px; font-weight:900; }
+.detail-rating small { color:#d2c8ae; font-size:10px; font-weight:600; }
+.detail-hero-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
+.detail-main-cta,.detail-list-cta { min-height:44px; padding:0 19px; border-radius:9px; display:inline-flex; align-items:center; justify-content:center; gap:12px; font-size:12px; font-weight:850; cursor:pointer; transition:transform .2s,background .2s,box-shadow .2s; border:0; }
+.detail-main-cta { color:#fff; background:linear-gradient(135deg,#f22946,#b90f2b); box-shadow:0 8px 25px #d20c3340; }
+.detail-list-cta { color:#fff; border:1px solid #ffffff30; background:#ffffff14; backdrop-filter:blur(10px); }
+.detail-main-cta:hover,.detail-list-cta:hover { transform:translateY(-2px); }
+.detail-list-cta:hover { background:#ffffff25; }
+.detail-hero-watermark { position:absolute; right:26px; bottom:24px; color:#ffffff13; font-size:clamp(25px,5vw,48px); font-weight:1000; letter-spacing:5px; pointer-events:none; }
+.detail-content { display:grid; grid-template-columns:170px minmax(0,1fr); gap:28px; padding:27px clamp(20px,4vw,42px) 34px; }
+.detail-poster-frame { align-self:start; padding:6px; border:1px solid #ffffff1a; border-radius:13px; background:linear-gradient(145deg,#ffffff18,#ffffff03); box-shadow:0 15px 35px #0007; }
+.detail-poster { display:block; width:100%; border-radius:8px; }
+.detail-information { min-width:0; }
+.detail-section-label { margin:2px 0 10px; color:#ff7184; font-size:9px; font-weight:900; letter-spacing:2px; }
+.detail-description { margin:0; color:#d0d0d8; font-size:13px; line-height:1.85; }
+.detail-genres { display:flex; flex-wrap:wrap; gap:7px; margin:17px 0; }
+.detail-genres span { padding:6px 10px; border:1px solid #ffffff18; border-radius:30px; background:#ffffff09; color:#e7e7ec; font-size:10px; }
+.detail-facts { display:flex; flex-wrap:wrap; gap:12px; margin:19px 0; }
+.detail-facts > div { min-width:100px; padding:10px 13px; border:1px solid #ffffff12; border-radius:9px; background:#ffffff07; }
+.detail-facts small,.detail-facts strong { display:block; }
+.detail-facts small { margin-bottom:5px; color:#858591; font-size:8px; font-weight:900; letter-spacing:1.2px; }
+.detail-facts strong { color:#f1f1f5; font-size:11px; }
+.detail-download-panel { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-top:20px; padding:14px; border:1px solid #ffffff17; border-radius:13px; background:linear-gradient(110deg,#ffffff0c,#ffffff04); }
+.download-panel-copy { display:flex; align-items:center; gap:12px; min-width:0; }
+.download-panel-icon { flex:0 0 38px; width:38px; height:38px; display:grid; place-items:center; border-radius:11px; background:#e91c3b20; color:#ff6479; font-size:23px; font-weight:900; }
+.download-panel-copy strong,.download-panel-copy small { display:block; }
+.download-panel-copy strong { margin-bottom:4px; color:#f6f6f8; font-size:11px; }
+.download-panel-copy small { color:#9b9ba6; font-size:9px; line-height:1.5; }
+.detail-download-cta { flex:0 0 auto; min-height:38px; padding:0 15px; display:inline-flex; align-items:center; gap:9px; border-radius:8px; background:#f12645; color:white; font-size:11px; font-weight:900; box-shadow:0 5px 18px #f1264533; }
+.download-unavailable,.download-status { color:#a4a4ad; font-size:10px; white-space:nowrap; }
+.detail-footnote { margin:10px 0 0; color:#777782; font-size:9px; }
+.detail-loading { min-height:410px; padding:32px; display:grid; align-content:center; gap:15px; background:linear-gradient(120deg,#15151c,#20202a,#15151c); background-size:200% 100%; animation:detailShimmer 1.6s ease infinite; }
+.detail-loading-art { height:210px; border-radius:12px; background:#ffffff0d; }
+.detail-loading-lines { display:grid; gap:9px; }
+.detail-loading-lines i { height:10px; width:80%; border-radius:10px; background:#ffffff12; }
+.detail-loading-lines i:nth-child(2) { width:60%; }.detail-loading-lines i:nth-child(3) { width:40%; }
+.detail-loading p { color:#a9a9b3; font-size:11px; }
+@keyframes detailShimmer { to { background-position:-200% 0; } }
+.detail-error { min-height:360px; padding:40px 24px; display:grid; align-content:center; justify-items:center; text-align:center; }
+.detail-error-icon { width:42px; height:42px; display:grid; place-items:center; border-radius:50%; background:#e91c3b20; color:#ff6479; font-size:22px; font-weight:900; }
+.detail-error h3 { margin:14px 0 5px; color:#fff; }.detail-error p { max-width:340px; color:#a8a8b2; font-size:12px; line-height:1.6; }
+body.modal-open { overscroll-behavior:none; }
+@media(max-width:650px) {
+  .modal { align-items:flex-end; padding:0; }
+  .modal-backdrop { background:rgba(0,0,0,.78); }
+  .modal-card { width:100%; max-height:94dvh; border-radius:20px 20px 0 0; border-bottom:0; animation:cinemaxSheetIn .26s cubic-bezier(.2,.8,.2,1); }
+  @keyframes cinemaxSheetIn { from { opacity:.6; transform:translateY(32px) } to { opacity:1; transform:translateY(0) } }
+  .modal-close { top:12px; margin:12px 12px -54px 0; width:39px; height:39px; }
+  .detail-hero { min-height:340px; padding:24px 20px 25px; background-position:center top; }
+  .detail-hero-content { padding-top:50px; }
+  .detail-hero h2 { max-width:90%; font-size:clamp(28px,8vw,40px); letter-spacing:-1px; }
+  .detail-meta { gap:8px 10px; font-size:10px; }
+  .detail-meta > span:not(:first-child):before { margin-right:7px; }
+  .detail-hero-actions { margin-top:18px; gap:8px; }
+  .detail-main-cta,.detail-list-cta { min-height:41px; padding:0 13px; font-size:10px; }
+  .detail-content { grid-template-columns:92px minmax(0,1fr); gap:15px; padding:20px 16px 27px; }
+  .detail-description { font-size:11px; line-height:1.75; }
+  .detail-genres { gap:5px; margin:12px 0; }
+  .detail-genres span { padding:5px 8px; font-size:9px; }
+  .detail-facts { gap:7px; margin:13px 0; }
+  .detail-facts > div { min-width:calc(50% - 5px); flex:1; padding:8px; }
+  .detail-facts small { font-size:7px; }.detail-facts strong { font-size:10px; }
+  .detail-download-panel { align-items:flex-start; flex-direction:column; gap:11px; padding:11px; }
+  .detail-download-cta { min-height:36px; width:100%; justify-content:center; }
+  .download-unavailable,.download-status { padding:4px 0; }
+  .detail-hero-watermark { right:14px; bottom:14px; font-size:22px; }
+  .detail-loading { min-height:380px; padding:20px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .modal-card,.detail-loading { animation:none!important; }
+  .detail-main-cta,.detail-list-cta,.modal-close { transition:none!important; }
+}
+
+/* Final responsive safeguards */
+html, body { width: 100%; max-width: 100%; overflow-x: clip; }
+body, main, .page-width, .content-section, .section-heading,
+.poster-grid, .poster-rail, .modal-card { min-width: 0; }
+.poster-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.poster-grid .poster-card { min-width: 0; width: 100%; flex: initial; }
+.poster-rail { display: flex; flex-wrap: nowrap; min-width: 0; max-width: 100%; }
+.poster-rail .poster-card { flex: 0 0 clamp(130px, 14vw, 178px); width: auto; }
+@media (max-width: 900px) { .poster-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 650px) {
+  .poster-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 10px; }
+  .poster-grid .poster-card { width: 100%; }
+  .poster-rail .poster-card { flex: 0 0 116px; }
+  .hero-shell, .hero-slider { width: 100%; max-width: 100%; }
+}
+@media (max-width: 360px) {
+  .poster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .poster-rail .poster-card { flex-basis: 105px; }
+}
+
+/* Premium vertical poster layout: two columns on phones */
+.poster-rail,
+.poster-grid {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 22px 16px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: visible !important;
+  padding: 2px 0 12px;
+  scroll-snap-type: none;
+}
+.poster-rail .poster-card,
+.poster-grid .poster-card {
+  width: 100%;
+  min-width: 0;
+  flex: initial !important;
+  scroll-snap-align: unset;
+  border-radius: 13px;
+  padding: 0 0 9px;
+  background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+  border: 1px solid rgba(255,255,255,.065);
+  overflow: hidden;
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.poster-rail .poster-card:hover,
+.poster-grid .poster-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255,70,95,.38);
+  box-shadow: 0 12px 28px rgba(0,0,0,.28);
+}
+.poster-image-wrap { border-radius: 10px; box-shadow: none; }
+.poster-rail .poster-image-wrap,
+.poster-grid .poster-image-wrap { border-radius: 10px 10px 8px 8px; }
+.poster-title { margin: 10px 9px 4px; font-size: 12px; }
+.poster-sub { margin: 0 9px; }
+.rail-controls { display: none !important; }
+.content-section { scroll-margin-top: 82px; }
+html { overflow-y: auto; }
+body { overflow-y: auto; overscroll-behavior-y: auto; }
+@media (max-width: 900px) {
+  .poster-rail, .poster-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 19px 13px; }
+}
+@media (max-width: 650px) {
+  .poster-rail, .poster-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 17px 12px;
+    padding: 2px 0 10px;
+    overflow: visible !important;
+  }
+  .poster-rail .poster-card, .poster-grid .poster-card {
+    width: 100%; min-width: 0; flex: initial !important;
+    border-radius: 12px; padding-bottom: 9px;
+  }
+  .poster-image-wrap { aspect-ratio: 2 / 3; }
+  .poster-title { margin: 8px 8px 3px; font-size: 11px; }
+  .poster-sub { margin: 0 8px; font-size: 9px; }
+  .content-section { padding-top: 27px; scroll-margin-top: 70px; }
+  .page-width { width: 92%; }
+}
+@media (max-width: 360px) {
+  .poster-rail, .poster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 14px 9px; }
+}
+
+</style>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar" id="top">
+    <div class="brand-lockup"><a class="brand" href="#home" data-nav-link="home" aria-label="CineMax home"><span class="brand-mark">C</span><span>Cine<span class="brand-accent">MAX</span></span></a><span class="brand-owner">BY KR KHAN<span>ALL RIGHTS RESERVED</span></span></div>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <button class="nav-link active" data-nav-link="home">Home</button>
+      <button class="nav-link" data-nav-link="trending">Trending</button>
+      <button class="nav-link" data-nav-link="hollywood">Hollywood</button>
+      <button class="nav-link" data-nav-link="hindiDubbedSection">Hindi Dubbed</button>
+      <button class="nav-link" data-nav-link="series">TV Shows</button>
+      <button class="nav-link" data-nav-link="categories">Categories</button>
+      <button class="nav-link" data-nav-link="watchlist">My List</button>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" id="headerSearchBtn" aria-label="Open search" title="Search">⌕</button>
+      <button class="profile-btn" id="profileBtn" aria-label="My watchlist">CM</button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero-shell" aria-label="Featured titles">
+      <div id="heroSlider" class="hero-slider">
+        <div class="hero-fallback">
+          <div class="hero-copy"><span class="eyebrow">WELCOME TO CINEMAX</span><h1>Feel every<br><span>story.</span></h1><p>Discover your next favorite Indian, Hollywood &amp; Hindi-dubbed movie and series.</p></div>
+        </div>
+      </div>
+      <button class="slider-arrow slider-prev" id="heroPrev" aria-label="Previous featured title">‹</button>
+      <button class="slider-arrow slider-next" id="heroNext" aria-label="Next featured title">›</button>
+      <div class="slider-dots" id="heroDots" aria-label="Choose featured title"></div>
+      <div class="hero-bottom-fade"></div>
+    </section>
+
+    <section class="quick-strip page-width" aria-label="Quick categories">
+      <button class="quick-chip selected" data-quick="all">For You</button>
+      <button class="quick-chip" data-quick="trending">Trending</button>
+      <button class="quick-chip" data-quick="bollywood">Bollywood</button>
+      <button class="quick-chip" data-quick="south">South Indian</button>
+      <button class="quick-chip" data-quick="hollywood">Hollywood</button>
+      <button class="quick-chip" data-quick="hindiDubbed">Hindi Dubbed</button>
+      <button class="quick-chip" data-quick="webSeries">Web Series</button>
+      <button class="quick-chip" data-quick="upcoming">Upcoming</button>
+    </section>
+
+    <section class="search-panel page-width" id="searchPanel">
+      <div class="search-box"><span class="search-symbol">⌕</span><input id="searchInput" type="search" placeholder="Search movies, shows, genres..." autocomplete="off"><button id="clearSearch" aria-label="Clear search">×</button></div>
+      <p class="search-hint">Search across Indian &amp; Hollywood movies and TV shows</p>
+    </section>
+
+    <section class="content-section page-width" id="searchResultsSection" hidden>
+      <div class="section-heading"><div><span class="section-kicker">DISCOVER</span><h2 id="searchHeading">Search results</h2></div><span class="section-count" id="searchCount"></span></div>
+      <div class="poster-grid" id="searchResults"></div>
+    </section>
+
+    <div id="homeContent">
+      <section class="content-section page-width" id="continueSection" hidden>
+        <div class="section-heading"><div><span class="section-kicker">PICK UP WHERE YOU LEFT OFF</span><h2>Recently viewed</h2></div></div>
+        <div class="rail-wrap"><div class="poster-rail" id="recentRail"></div></div>
+      </section>
+
+      <section class="content-section page-width" id="trending">
+        <div class="section-heading"><div><span class="section-kicker">WHAT EVERYONE IS WATCHING</span><h2>Trending Indian Movies</h2></div><div class="rail-controls"><button class="rail-arrow" data-scroll="trendingRail" aria-label="Scroll left">‹</button><button class="rail-arrow" data-scroll="trendingRail" data-dir="right" aria-label="Scroll right">›</button></div></div>
+        <div class="rail-wrap"><div class="poster-rail" id="trendingRail"><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div></div></div>
+      </section>
+
+      <section class="content-section page-width" id="newReleases">
+        <div class="section-heading"><div><span class="section-kicker">FRESH ON CINEMAX</span><h2>New Releases</h2></div><div class="rail-controls"><button class="rail-arrow" data-scroll="newReleasesRail" aria-label="Scroll left">‹</button><button class="rail-arrow" data-scroll="newReleasesRail" data-dir="right" aria-label="Scroll right">›</button></div></div>
+        <div class="rail-wrap"><div class="poster-rail" id="newReleasesRail"><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div></div></div>
+      </section>
+
+      <section class="content-section page-width" id="movies">
+        <div class="section-heading"><div><span class="section-kicker">BIG SCREEN FAVORITES</span><h2>Popular Indian Movies</h2></div><div class="rail-controls"><button class="rail-arrow" data-scroll="popularRail" aria-label="Scroll left">‹</button><button class="rail-arrow" data-scroll="popularRail" data-dir="right" aria-label="Scroll right">›</button></div></div>
+        <div class="rail-wrap"><div class="poster-rail" id="popularRail"><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div></div></div>
+      </section>
+
+      <section class="content-section page-width" id="hollywood">
+        <div class="section-heading"><div><span class="section-kicker">ENGLISH CINEMA · HINDI DUBBED IN INDIA</span><h2>Hollywood Movies (India Release)</h2></div><div class="rail-controls"><button class="rail-arrow" data-scroll="hollywoodRail" aria-label="Scroll left">‹</button><button class="rail-arrow" data-scroll="hollywoodRail" data-dir="right" aria-label="Scroll right">›</button></div></div>
+        <div class="rail-wrap"><div class="poster-rail" id="hollywoodRail"><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div></div></div>
+      </section>
+
+      <section class="content-section page-width" id="hindiDubbedSection">
+        <div class="section-heading"><div><span class="section-kicker">WATCH IN HINDI · INDIA</span><h2>Hindi Dubbed Movies</h2></div><div class="rail-controls"><button class="rail-arrow" data-scroll="hindiDubbedRail" aria-label="Scroll left">‹</button><button class="rail-arrow" data-scroll="hindiDubbedRail" data-dir="right" aria-label="Scroll right">›</button></div></div>
+        <div class="rail-wrap"><div class="poster-rail" id="hindiDubbedRail"><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div></div></div>
+      </section>
+
+      <section class="content-section page-width" id="topRated">
+        <div class="section-heading"><div><span class="section-kicker">CRITICALLY LOVED</span><h2>Top Rated Indian Movies</h2></div><div class="rail-controls"><button class="rail-arrow" data-scroll="topRatedRail" aria-label="Scroll left">‹</button><button class="rail-arrow" data-scroll="topRatedRail" data-dir="right" aria-label="Scroll right">›</button></div></div>
+        <div class="rail-wrap"><div class="poster-rail" id="topRatedRail"><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div></div></div>
+      </section>
+
+      <section class="content-section page-width" id="upcoming">
+        <div class="section-heading"><div><span class="section-kicker">MARK YOUR CALENDAR</span><h2>Upcoming Indian Movies</h2></div><div class="rail-controls"><button class="rail-arrow" data-scroll="upcomingRail" aria-label="Scroll left">‹</button><button class="rail-arrow" data-scroll="upcomingRail" data-dir="right" aria-label="Scroll right">›</button></div></div>
+        <div class="rail-wrap"><div class="poster-rail" id="upcomingRail"><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div></div></div>
+      </section>
+
+      <section class="content-section page-width" id="series">
+        <div class="section-heading"><div><span class="section-kicker">BINGE-WORTHY STORIES</span><h2>Popular Web Series</h2></div><div class="rail-controls"><button class="rail-arrow" data-scroll="seriesRail" aria-label="Scroll left">‹</button><button class="rail-arrow" data-scroll="seriesRail" data-dir="right" aria-label="Scroll right">›</button></div></div>
+        <div class="rail-wrap"><div class="poster-rail" id="seriesRail"><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div></div></div>
+      </section>
+
+      <section class="content-section page-width" id="categories">
+        <div class="section-heading"><div><span class="section-kicker">EXPLORE BY LANGUAGE</span><h2>Movie Categories</h2></div></div>
+        <div class="category-row" id="categoryRow">
+          <button class="cat-chip" data-cat="bollywood">Bollywood</button>
+          <button class="cat-chip" data-cat="south">South Indian</button>
+          <button class="cat-chip" data-cat="hollywood">Hollywood</button>
+          <button class="cat-chip" data-cat="hindiDubbed">Hindi Dubbed</button>
+          <button class="cat-chip" data-cat="tamil">Tamil</button>
+          <button class="cat-chip" data-cat="telugu">Telugu</button>
+          <button class="cat-chip" data-cat="malayalam">Malayalam</button>
+          <button class="cat-chip" data-cat="kannada">Kannada</button>
+          <button class="cat-chip" data-cat="bengali">Bengali</button>
+          <button class="cat-chip" data-cat="marathi">Marathi</button>
+          <button class="cat-chip" data-cat="punjabi">Punjabi</button>
+        </div>
+        <div class="poster-grid" id="categoryGrid" style="margin-top:14px"><p class="empty-note">Select a category above to explore movies.</p></div>
+      </section>
+
+      <section class="content-section page-width" id="genresSection">
+        <div class="section-heading"><div><span class="section-kicker">FIND YOUR MOOD</span><h2>Explore Genres</h2></div></div>
+        <div class="genre-grid" id="genreGrid">
+          <button class="genre-tile" data-genre="28">Action <span>↗</span></button>
+          <button class="genre-tile" data-genre="35">Comedy <span>↗</span></button>
+          <button class="genre-tile" data-genre="18">Drama <span>↗</span></button>
+          <button class="genre-tile" data-genre="27">Horror <span>↗</span></button>
+          <button class="genre-tile" data-genre="878">Sci-Fi <span>↗</span></button>
+          <button class="genre-tile" data-genre="10749">Romance <span>↗</span></button>
+        </div>
+      </section>
+
+      <section class="content-section page-width" id="watchlist">
+        <div class="section-heading"><div><span class="section-kicker">SAVED FOR LATER</span><h2>My Watchlist</h2></div></div>
+        <div class="poster-grid" id="watchlistGrid"><p class="empty-note">Your list is waiting. Add movies and shows using the + button.</p></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="#home" data-nav-link="home"><span class="brand-mark">C</span><span>Cine<span class="brand-accent">MAX</span></span></a><div class="footer-credit">BY KR KHAN · ALL RIGHTS RESERVED</div><p>Discover stories worth staying in for.</p><small>Movie and TV information provided by TMDB. CineMax is an independent project and is not endorsed or certified by TMDB.</small><div class="footer-branding">Crafted with pride · BY KR KHAN · ALL RIGHTS RESERVED</div></footer>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button class="mobile-nav-link active" data-nav-link="home"><span>⌂</span><small>Home</small></button>
+    <button class="mobile-nav-link" data-nav-link="trending"><span>🔥</span><small>Trending</small></button>
+    <button class="mobile-nav-link" data-nav-link="hollywood"><span>🎬</span><small>Hollywood</small></button>
+    <button class="mobile-nav-link" id="mobileSearchBtn"><span>⌕</span><small>Search</small></button>
+    <button class="mobile-nav-link" data-nav-link="watchlist"><span>♡</span><small>My List</small></button>
+  </nav>
+
+  <div id="movieModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-card"><button id="closeModal" class="modal-close" aria-label="Close details">×</button><div id="movieInfo"></div></div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCcaJMJVCq0lfBCyi7jWZrbj74ZbT6hV6Y",
+  authDomain: "cinmax-84bbd.firebaseapp.com",
+  databaseURL: "https://cinmax-84bbd-default-rtdb.firebaseio.com",
+  projectId: "cinmax-84bbd",
+  storageBucket: "cinmax-84bbd.firebasestorage.app",
+  messagingSenderId: "638474972111",
+  appId: "1:638474972111:web:dc31130a0ab581d1da40ba"
+};
+const TMDB_API_KEY = "b33a7841e33c4c8c74b90d4802406f4f";
+const TMDB_IMAGE = "https://image.tmdb.org/t/p/w500";
+
+const firebaseApp = initializeApp(firebaseConfig);
+const db = getDatabase(firebaseApp);
+const API = "https://api.themoviedb.org/3";
+const IMG = TMDB_IMAGE;
+const BACKDROP = "https://image.tmdb.org/t/p/w1280";
+const CACHE_MS = 60_000;
+const cache = new Map();
+const downloadCache = new Map();
+const $ = id => document.getElementById(id);
+
+const INDIAN_LANGS = "hi|ta|te|ml|kn|bn|mr|pa";
+const LANG_NAMES = { hi:"Hindi", ta:"Tamil", te:"Telugu", ml:"Malayalam", kn:"Kannada", bn:"Bengali", mr:"Marathi", pa:"Punjabi", en:"English" };
+
+const CATEGORY_DEFS = {
+  bollywood:   { label:"Bollywood",     langs:"hi",             sort:"popularity.desc" },
+  south:       { label:"South Indian",  langs:"ta|te|ml|kn",    sort:"popularity.desc" },
+  hollywood:   { label:"Hollywood",     langs:"en",             sort:"popularity.desc", region:"IN" },
+  hindiDubbed: { label:"Hindi Dubbed",  langs:"en",             sort:"popularity.desc", region:"IN", dubbed:true },
+  tamil:       { label:"Tamil",         langs:"ta",             sort:"popularity.desc" },
+  telugu:      { label:"Telugu",        langs:"te",             sort:"popularity.desc" },
+  malayalam:   { label:"Malayalam",     langs:"ml",             sort:"popularity.desc" },
+  kannada:     { label:"Kannada",       langs:"kn",             sort:"popularity.desc" },
+  bengali:     { label:"Bengali",       langs:"bn",             sort:"popularity.desc" },
+  marathi:     { label:"Marathi",       langs:"mr",             sort:"popularity.desc" },
+  punjabi:     { label:"Punjabi",       langs:"pa",             sort:"popularity.desc" }
+};
+
+let heroItems = [];
+let heroIndex = 0;
+let heroTimer = null;
+let activeMovie = null;
+let searchTimer = null;
+let toastTimer = null;
+let currentSearchId = 0;
+let activeCategory = null;
+
+const imageUrl = (path, size = IMG) => path ? `${size}${path}` : "";
+const titleOf = item => item.title || item.name || "Untitled";
+const yearOf = item => (item.release_date || item.first_air_date || "").slice(0, 4);
+const typeOf = item => item.media_type === "tv" || item.first_air_date ? "tv" : "movie";
+const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeHttpUrl = value => { try { const u = new URL(value); return ["https:","http:"].includes(u.protocol) ? u.href : null; } catch { return null; } };
+
+async function api(path, language = "en-US") {
+  if (!TMDB_API_KEY) throw new Error("TMDB API key is missing.");
+  const url = new URL(`${API}${path}`);
+  url.searchParams.set("api_key", TMDB_API_KEY);
+  url.searchParams.set("language", language);
+
+  const response = await fetch(url);
+  if (!response.ok) {
+    if (response.status === 401) throw new Error("TMDB API key is invalid. Please check configuration.");
+    throw new Error(`TMDB request failed (${response.status}).`);
+  }
+  return response.json();
+}
+
+function notify(message) {
+  const toast = $("toast");
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+}
+
+function getWatchlist() {
+  try { return JSON.parse(localStorage.getItem("cinemax_watchlist") || "[]"); }
+  catch { return []; }
+}
+function saveWatchlist(list) {
+  try { localStorage.setItem("cinemax_watchlist", JSON.stringify(list.slice(0, 100))); }
+  catch { notify("Unable to save your list on this device."); }
+}
+function isSaved(item) {
+  const id = Number(item.id);
+  return getWatchlist().some(x => Number(x.id) === id && (x.media_type || "movie") === typeOf(item));
+}
+function toggleWatchlist(item) {
+  const list = getWatchlist();
+  const type = typeOf(item);
+  const exists = list.some(x => Number(x.id) === Number(item.id) && (x.media_type || "movie") === type);
+  const next = exists ? list.filter(x => !(Number(x.id) === Number(item.id) && (x.media_type || "movie") === type)) :
+    [{ id: item.id, title: titleOf(item), poster_path: item.poster_path || "", backdrop_path: item.backdrop_path || "", release_date: item.release_date || item.first_air_date || "", vote_average: item.vote_average || 0, media_type: type, original_language: item.original_language || "" }, ...list];
+  saveWatchlist(next);
+  renderWatchlist();
+  document.querySelectorAll(`[data-watch="${type}-${item.id}"]`).forEach(btn => {
+    btn.classList.toggle("saved", !exists);
+    btn.textContent = exists ? "+" : "✓";
+    btn.setAttribute("aria-label", exists ? "Add to My List" : "Remove from My List");
+  });
+  notify(exists ? "Removed from My List" : "Added to My List");
+}
+
+function rememberRecent(item) {
+  try {
+    const type = typeOf(item);
+    const list = JSON.parse(localStorage.getItem("cinemax_recent") || "[]")
+      .filter(x => !(Number(x.id) === Number(item.id) && x.media_type === type));
+    list.unshift({ id:item.id, title:titleOf(item), poster_path:item.poster_path || "", backdrop_path:item.backdrop_path || "", release_date:item.release_date || item.first_air_date || "", vote_average:item.vote_average || 0, media_type:type, original_language:item.original_language || "" });
+    localStorage.setItem("cinemax_recent", JSON.stringify(list.slice(0, 12)));
+    renderRecent();
+  } catch {}
+}
+
+function posterCard(item) {
+  const type = typeOf(item);
+  const title = titleOf(item);
+  const poster = imageUrl(item.poster_path);
+  const saved = isSaved(item);
+  const lang = LANG_NAMES[item.original_language] || (item.original_language || "").toUpperCase();
+  const isUpcoming = item.__upcoming;
+  const isReleaseDay = item.__releaseDay;
+  const isHollywood = item.__hollywood;
+  const isDubbed = item.__dubbed;
+
+  /* Build the bottom-left tag row.
+     - Hollywood cards show English badge + Hindi Dubbed tag together.
+     - Hindi Dubbed section cards show just the Hindi Dubbed tag.
+     - Other cards show their language badge. */
+  let tagsHtml = "";
+  if (isHollywood) {
+    tagsHtml = `<div class="poster-tags">
+      <span class="poster-lang hollywood-badge">${escapeHtml(lang || "English")}</span>
+      <span class="poster-lang dubbed-badge">Hindi Dubbed</span>
+    </div>`;
+  } else if (isDubbed) {
+    tagsHtml = `<div class="poster-tags">
+      <span class="poster-lang dubbed-badge">Hindi Dubbed</span>
+    </div>`;
+  } else if (lang) {
+    tagsHtml = `<div class="poster-tags">
+      <span class="poster-lang">${escapeHtml(lang)}</span>
+    </div>`;
+  }
+
+  const card = document.createElement("article");
+  card.className = "poster-card";
+  card.innerHTML = `
+    <div class="poster-image-wrap">
+      ${poster ? `<img class="poster-image" loading="lazy" decoding="async" src="${escapeHtml(poster)}" alt="${escapeHtml(title)}">` : `<div class="poster-image poster-placeholder"></div>`}
+      <span class="poster-rating">★ ${Number(item.vote_average || 0).toFixed(1)}</span>
+      ${tagsHtml}
+      ${isReleaseDay ? `<span class="release-day-badge">NEW TODAY</span>` : item.__recentRelease ? `<span class="release-day-badge">NEW RELEASE</span>` : ""}
+      ${isUpcoming && item.release_date ? `<span class="upcoming-badge">${escapeHtml(new Date(item.release_date).toLocaleDateString("en-IN",{day:"numeric",month:"short"}))}</span>` : ""}
+      <button class="watch-toggle ${saved ? "saved" : ""}" data-watch="${type}-${Number(item.id)}" aria-label="${saved ? "Remove from My List" : "Add to My List"}">${saved ? "✓" : "+"}</button>
+      <div class="poster-overlay"><span class="play-circle">▶</span></div>
+    </div>
+    <span class="poster-title">${escapeHtml(title)}</span>
+    <span class="poster-sub">${escapeHtml(yearOf(item) || (type === "tv" ? "TV Series" : "Movie"))} · ${type === "tv" ? "Series" : "Movie"}</span>`;
+  card.querySelector(".poster-image-wrap").addEventListener("click", () => openDetails(item.id, type));
+  card.querySelector(".poster-title").addEventListener("click", () => openDetails(item.id, type));
+  card.querySelector(".watch-toggle").addEventListener("click", e => { e.stopPropagation(); toggleWatchlist(item); });
+  const img = card.querySelector("img");
+  if (img) img.addEventListener("error", () => { img.style.visibility = "hidden"; });
+  return card;
+}
+
+function renderRail(id, items) {
+  const el = $(id);
+  if (!el) return;
+  el.replaceChildren();
+  const filtered = (items || []).filter(x => x && x.id && x.poster_path);
+  if (!filtered.length) { el.innerHTML = '<p class="empty-note">No titles available right now.</p>'; return; }
+  const fragment = document.createDocumentFragment();
+  filtered.forEach(item => fragment.appendChild(posterCard(item)));
+  el.appendChild(fragment);
+}
+
+function renderGrid(id, items, emptyText = "Nothing here yet.") {
+  const el = $(id);
+  if (!el) return;
+  el.replaceChildren();
+  const filtered = (items || []).filter(x => x && x.id);
+  if (!filtered.length) { el.innerHTML = `<p class="empty-note">${escapeHtml(emptyText)}</p>`; return; }
+  filtered.forEach(item => el.appendChild(posterCard(item)));
+}
+
+function showGridLoading(id, text = "Loading titles…") {
+  const el = $(id);
+  if (!el) return;
+  el.innerHTML = `<div class="loading-state"><div class="spinner"></div><p>${escapeHtml(text)}</p></div>`;
+}
+
+function isIndian(item) {
+  const lang = item.original_language || "";
+  const origin = (item.origin_country || []).join(",");
+  return new RegExp(`^(?:${INDIAN_LANGS})$`).test(lang) || origin.includes("IN");
+}
+
+async function loadIndianDiscover(params, id, mediaType = "movie") {
+  try {
+    const data = await api(`/discover/${mediaType}?${params}`);
+    let items = (data.results || []).map(x => ({ ...x, media_type: x.media_type || mediaType }));
+    items = items.filter(isIndian);
+    renderRail(id, items);
+    return items;
+  } catch (err) {
+    const el = $(id);
+    if (el) el.innerHTML = `<p class="empty-note">${escapeHtml(err.message)}</p>`;
+    return [];
+  }
+}
+
+/* Hollywood (English) movies releasing in India.
+   These are foreign originals that release in Indian cinemas with Hindi dubbing,
+   so each card shows both the English badge and the Hindi Dubbed tag. */
+async function loadHollywoodIndia(id) {
+  try {
+    const data = await api(`/discover/movie?with_original_language=en&region=IN&sort_by=popularity.desc&include_adult=false&vote_count.gte=10`);
+    let items = (data.results || []).map(x => ({ ...x, media_type: "movie", __hollywood: true }));
+    items = items.filter(x => !isIndian(x));
+    renderRail(id, items);
+    return items;
+  } catch (err) {
+    const el = $(id);
+    if (el) el.innerHTML = `<p class="empty-note">${escapeHtml(err.message)}</p>`;
+    return [];
+  }
+}
+
+/* Dedicated Hindi Dubbed section: same foreign originals, tagged only "Hindi Dubbed". */
+async function loadHindiDubbed(id) {
+  try {
+    const data = await api(`/discover/movie?with_original_language=en&region=IN&sort_by=popularity.desc&include_adult=false&vote_count.gte=10`);
+    let items = (data.results || []).map(x => ({ ...x, media_type: "movie", __dubbed: true }));
+    items = items.filter(x => !isIndian(x));
+    renderRail(id, items);
+    return items;
+  } catch (err) {
+    const el = $(id);
+    if (el) el.innerHTML = `<p class="empty-note">${escapeHtml(err.message)}</p>`;
+    return [];
+  }
+}
+
+function heroSlideMarkup(item, index) {
+  const title = titleOf(item);
+  const backdrop = imageUrl(item.backdrop_path || item.poster_path, BACKDROP);
+  const overview = item.overview || "Discover this title and explore more stories on CineMax.";
+  return `<article class="hero-slide ${index === 0 ? "active" : ""}" data-slide="${index}" style="background-image:url('${escapeHtml(backdrop)}')">
+    <div class="hero-copy">
+      <span class="eyebrow">${item.__heroUpcoming ? "✦ UPCOMING MOVIE" : `CINEMAX FEATURED • ${typeOf(item) === "tv" ? "SERIES" : "MOVIE"}`}</span>
+      <h1>${escapeHtml(title)}</h1>
+      <div class="hero-meta"><span class="rating">★ ${Number(item.vote_average || 0).toFixed(1)}/10</span><span>${item.release_date ? `Release: ${escapeHtml(new Date(item.release_date + "T00:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}))}` : escapeHtml(yearOf(item))}</span><span>${typeOf(item) === "tv" ? "TV Series" : "Movie"}</span><span>${escapeHtml(LANG_NAMES[item.original_language] || "")}</span></div>
+      <p>${escapeHtml(overview)}</p>
+      <div class="hero-actions"><button class="hero-btn primary" data-hero-details="${Number(item.id)}" data-type="${typeOf(item)}">▶ &nbsp; Explore Now</button><button class="hero-btn secondary" data-hero-list="${Number(item.id)}" data-index="${index}">＋ &nbsp; My List</button></div>
+    </div>
+  </article>`;
+}
+
+function renderHero(items) {
+  const hero = $("heroSlider");
+  const usable = (items || []).filter(x => x.backdrop_path || x.poster_path).slice(0, 10);
+  if (!usable.length) return;
+  heroItems = usable;
+  heroIndex = 0;
+  hero.innerHTML = usable.map(heroSlideMarkup).join("");
+  $("heroDots").innerHTML = usable.map((_, i) => `<button class="slider-dot ${i === 0 ? "active" : ""}" data-dot="${i}" aria-label="Show featured item ${i + 1}"></button>`).join("");
+  hero.querySelectorAll("[data-hero-details]").forEach(btn => btn.addEventListener("click", () => openDetails(btn.dataset.heroDetails, btn.dataset.type)));
+  hero.querySelectorAll("[data-hero-list]").forEach(btn => btn.addEventListener("click", () => toggleWatchlist(heroItems[Number(btn.dataset.index)])));
+  $("heroDots").querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => showHero(Number(btn.dataset.dot), true)));
+  startHeroTimer();
+}
+
+function showHero(index, restart = false) {
+  if (!heroItems.length) return;
+  heroIndex = (index + heroItems.length) % heroItems.length;
+  document.querySelectorAll(".hero-slide").forEach((slide, i) => slide.classList.toggle("active", i === heroIndex));
+  document.querySelectorAll(".slider-dot").forEach((dot, i) => dot.classList.toggle("active", i === heroIndex));
+  if (restart) startHeroTimer();
+}
+function startHeroTimer() {
+  clearInterval(heroTimer);
+  if (heroItems.length > 1) heroTimer = setInterval(() => showHero(heroIndex + 1), 5500);
+}
+$("heroPrev").addEventListener("click", () => showHero(heroIndex - 1, true));
+$("heroNext").addEventListener("click", () => showHero(heroIndex + 1, true));
+$("heroSlider").addEventListener("mouseenter", () => clearInterval(heroTimer));
+$("heroSlider").addEventListener("mouseleave", startHeroTimer);
+document.addEventListener("visibilitychange", () => document.hidden ? clearInterval(heroTimer) : startHeroTimer());
+
+async function getDownload(movieId) {
+  const id = Number(movieId);
+  if (!Number.isSafeInteger(id) || id <= 0) return null;
+  const cached = downloadCache.get(id);
+  if (cached && Date.now() - cached.time < CACHE_MS) return cached.data;
+  const snapshot = await get(ref(db, `downloads/${id}`));
+  const data = snapshot.exists() ? snapshot.val() : null;
+  downloadCache.set(id, { data, time: Date.now() });
+  return data;
+}
+
+let detailRequestToken = 0;
+
+async function openDetails(id, type = "movie") {
+  const numericId = Number(id);
+  if (!Number.isSafeInteger(numericId) || numericId <= 0) return;
+
+  const token = ++detailRequestToken;
+  activeMovie = { id:numericId, type };
+  const modal = $("movieModal");
+  const card = modal.querySelector(".modal-card");
+  const info = $("movieInfo");
+
+  modal.classList.remove("hidden");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("modal-open");
+  document.body.style.overflow = "hidden";
+  if (card) card.scrollTop = 0;
+  info.innerHTML = `
+    <div class="detail-loading">
+      <div class="detail-loading-art"></div>
+      <div class="detail-loading-lines"><i></i><i></i><i></i></div>
+      <p>Preparing your title…</p>
+    </div>`;
+
+  try {
+    const key = `${type}-${numericId}`;
+    let item = cache.get(key)?.item;
+    const isFresh = item && Date.now() - cache.get(key).time <= CACHE_MS;
+
+    const detailsPromise = isFresh ? Promise.resolve(item) : api(`/${type}/${numericId}`);
+    const downloadPromise = type === "movie"
+      ? getDownload(numericId).catch(err => {
+          console.error("Firebase download lookup failed:", err);
+          return { __downloadError:true };
+        })
+      : Promise.resolve(null);
+
+    const [details, download] = await Promise.all([detailsPromise, downloadPromise]);
+    if (token !== detailRequestToken || !activeMovie ||
+        activeMovie.id !== numericId || activeMovie.type !== type) return;
+
+    item = details;
+    item.media_type = type;
+    if (!isFresh) cache.set(key, { item, time:Date.now() });
+    rememberRecent(item);
+
+    const downloadError = Boolean(download?.__downloadError);
+    renderDetails(item, downloadError ? null : download, false, downloadError);
+  } catch (err) {
+    if (token !== detailRequestToken || !activeMovie || activeMovie.id !== numericId) return;
+    info.innerHTML = `
+      <div class="detail-error">
+        <span class="detail-error-icon">!</span>
+        <h3>Unable to load this title</h3>
+        <p>${escapeHtml(err.message || "Please check your connection and try again.")}</p>
+        <button class="action-btn action-secondary" id="retryDetails">Try Again</button>
+      </div>`;
+    $("retryDetails")?.addEventListener("click", () => openDetails(numericId, type));
+  }
+}
+
+function renderDetails(item, download, checking, downloadError = false) {
+  const type = typeOf(item);
+  const title = titleOf(item);
+  const poster = imageUrl(item.poster_path);
+  const backdrop = imageUrl(item.backdrop_path || item.poster_path, BACKDROP);
+  const rating = Number(item.vote_average || 0).toFixed(1);
+  const genres = (item.genres || []).map(g => g.name).join(" · ");
+  const date = item.release_date || item.first_air_date || "";
+  const runtime = item.runtime ? `${item.runtime} min` : (item.episode_run_time?.[0] ? `${item.episode_run_time[0]} min/episode` : "");
+  const url = safeHttpUrl(download?.url);
+  const saved = isSaved(item);
+  const langName = LANG_NAMES[item.original_language] || (item.original_language ? item.original_language.toUpperCase() : "");
+  const backdropStyle = backdrop ? `style="background-image:url('${escapeHtml(backdrop)}')"` : "";
+
+  $("movieInfo").innerHTML = `
+    <section class="detail-experience">
+      <div class="detail-hero" ${backdropStyle}>
+        <div class="detail-hero-shade"></div>
+        <div class="detail-hero-content">
+          <span class="detail-kicker"><span class="detail-kicker-dot"></span> CINEMAX EXCLUSIVE DISCOVERY</span>
+          <h2 id="modalTitle">${escapeHtml(title)}</h2>
+          <div class="detail-meta">
+            <span class="detail-rating">★ ${rating}<small>/10</small></span>
+            <span>${escapeHtml(date.slice(0,4) || "Year N/A")}</span>
+            <span>${type === "tv" ? "TV Series" : "Movie"}</span>
+            ${runtime ? `<span>${escapeHtml(runtime)}</span>` : ""}
+            ${langName ? `<span>${escapeHtml(langName)}</span>` : ""}
+          </div>
+          <div class="detail-hero-actions">
+            <button class="detail-main-cta" id="detailExplore" type="button">Explore details <span>↓</span></button>
+            <button class="detail-list-cta" id="detailWatchlist" type="button">${saved ? "✓ Added to My List" : "＋ Add to My List"}</button>
+          </div>
+        </div>
+        <span class="detail-hero-watermark">CINEMAX</span>
+      </div>
+      <div class="detail-content">
+        ${poster ? `<div class="detail-poster-frame"><img class="detail-poster" src="${escapeHtml(poster)}" alt="${escapeHtml(title)}" loading="eager" decoding="async"></div>` : ""}
+        <div class="detail-information">
+          <div class="detail-section-label">ABOUT THIS ${type === "tv" ? "SERIES" : "MOVIE"}</div>
+          <p class="detail-description">${escapeHtml(item.overview || "No description is available for this title yet. Discover more details on CineMax.")}</p>
+          ${genres ? `<div class="detail-genres">${genres.split(" · ").map(g => `<span>${escapeHtml(g)}</span>`).join("")}</div>` : ""}
+          <div class="detail-facts">
+            <div><small>RELEASE</small><strong>${escapeHtml(date || "Not available")}</strong></div>
+            <div><small>RATING</small><strong>★ ${rating}/10</strong></div>
+            <div><small>FORMAT</small><strong>${type === "tv" ? "Series" : "Feature film"}</strong></div>
+          </div>
+          <div class="detail-download-panel">
+            <div class="download-panel-copy">
+              <span class="download-panel-icon">↓</span>
+              <div><strong>${type === "tv" ? "Series information" : "Your next watch"}</strong><small>${checking ? "Checking availability…" : url ? "A download link is available" : downloadError ? "Download service is temporarily unavailable" : type === "movie" ? "No download link has been added yet" : "Explore the series details"}</small></div>
+            </div>
+            ${checking ? `<span class="download-status">Checking…</span>` : url ? `<a class="detail-download-cta" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">Download <span>↗</span></a>` : `<span class="download-unavailable">${downloadError ? "Try later" : "Unavailable"}</span>`}
+          </div>
+          <p class="detail-footnote">${url ? "Download link provided by CineMax." : "Availability and title information may vary."}</p>
+        </div>
+      </div>
+    </section>`;
+
+  $("detailWatchlist")?.addEventListener("click", () => {
+    toggleWatchlist(item);
+    const button = $("detailWatchlist");
+    if (button) button.textContent = isSaved(item) ? "✓ Added to My List" : "＋ Add to My List";
+  });
+  $("detailExplore")?.addEventListener("click", () => {
+    $("movieInfo").querySelector(".detail-content")?.scrollIntoView({ behavior:"smooth", block:"start" });
+  });
+}
+
+function closeDetails() {
+  detailRequestToken++;
+  $("movieModal").classList.add("hidden");
+  $("movieModal").setAttribute("aria-hidden", "true");
+  document.body.classList.remove("modal-open");
+  document.body.style.overflow = "";
+  activeMovie = null;
+}
+$("closeModal").addEventListener("click", closeDetails);
+$("modalBackdrop").addEventListener("click", closeDetails);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("movieModal").classList.contains("hidden")) closeDetails(); });
+
+history.pushState({ cinemaxBackGuard:true }, "", location.href);
+history.pushState({ cinemaxBackGuard:true }, "", location.href);
+window.addEventListener("popstate", event => {
+  const modal = $("movieModal");
+  if (modal && !modal.classList.contains("hidden")) closeDetails();
+  if (event.state && event.state.cinemaxBackGuard) {
+    history.pushState({ cinemaxBackGuard:true }, "", location.href);
+  }
+});
+
+function renderWatchlist() {
+  const list = getWatchlist().map(x => ({ ...x, media_type:x.media_type || "movie" }));
+  renderGrid("watchlistGrid", list, "Your list is waiting. Add movies and shows using the + button.");
+}
+function renderRecent() {
+  let list = [];
+  try { list = JSON.parse(localStorage.getItem("cinemax_recent") || "[]"); } catch {}
+  $("continueSection").hidden = !list.length;
+  renderRail("recentRail", list);
+}
+
+async function runSearch(query) {
+  const request = ++currentSearchId;
+  const section = $("searchResultsSection");
+  const home = $("homeContent");
+  const cleanQuery = String(query || "").trim().replace(/\s+/g, " ");
+  if (!cleanQuery) {
+    section.hidden = true; home.hidden = false; return;
+  }
+  home.hidden = true;
+  section.hidden = false;
+  $("searchHeading").textContent = `Results for “${cleanQuery}”`;
+  $("searchCount").textContent = "";
+  showGridLoading("searchResults", "Searching movies and series…");
+
+  try {
+    const encoded = encodeURIComponent(cleanQuery);
+    const requests = [
+      api(`/search/movie?query=${encoded}&include_adult=false&region=IN`, "en-US"),
+      api(`/search/movie?query=${encoded}&include_adult=false&region=IN`, "hi-IN"),
+      api(`/search/multi?query=${encoded}&include_adult=false&region=IN`, "en-US"),
+      api(`/search/multi?query=${encoded}&include_adult=false&region=IN`, "hi-IN")
+    ];
+    const responses = await Promise.allSettled(requests);
+    if (request !== currentSearchId) return;
+    const successful = responses.filter(x => x.status === "fulfilled").map(x => x.value);
+    if (!successful.length) {
+      const failed = responses.find(x => x.status === "rejected");
+      throw (failed?.reason || new Error("Search failed. Please try again."));
+    }
+
+    const unique = new Map();
+    successful.forEach((data, index) => {
+      (data.results || []).forEach(raw => {
+        const item = { ...raw };
+        if (!item.media_type) item.media_type = index < 2 ? "movie" : (item.first_air_date ? "tv" : "movie");
+        if (!["movie", "tv"].includes(item.media_type)) return;
+        const key = `${item.media_type}-${item.id}`;
+        const previous = unique.get(key);
+        const hasBetterMetadata = previous && (
+          (!previous.poster_path && item.poster_path) ||
+          (!previous.backdrop_path && item.backdrop_path) ||
+          (!previous.overview && item.overview) ||
+          (!previous.title && item.title) ||
+          (!previous.name && item.name)
+        );
+        if (!previous || hasBetterMetadata) unique.set(key, item);
+      });
+    });
+
+    const normalized = cleanQuery.toLocaleLowerCase();
+    const titleScore = item => {
+      const names = [item.title, item.name, item.original_title, item.original_name]
+        .filter(Boolean).map(x => String(x).toLocaleLowerCase());
+      if (names.some(x => x === normalized)) return 3;
+      if (names.some(x => x.startsWith(normalized))) return 2;
+      if (names.some(x => x.includes(normalized))) return 1;
+      return 0;
+    };
+    const results = [...unique.values()].sort((a, b) =>
+      titleScore(b) - titleScore(a) || Number(b.popularity || 0) - Number(a.popularity || 0)
+    );
+
+    if (request !== currentSearchId) return;
+    $("searchCount").textContent = `${results.length} titles`;
+    renderGrid("searchResults", results, "No titles found. Try the English or Hindi title.");
+  } catch (err) {
+    if (request !== currentSearchId) return;
+    $("searchCount").textContent = "";
+    $("searchResults").innerHTML = `<p class="empty-note">${escapeHtml(err.message || "Search failed. Please try again.")}</p>`;
+  }
+}
+const searchInput = $("searchInput");
+searchInput.addEventListener("input", () => {
+  clearTimeout(searchTimer);
+  const value = searchInput.value.trim();
+  $("clearSearch").style.visibility = value ? "visible" : "hidden";
+  searchTimer = setTimeout(() => runSearch(value), 350);
+});
+$("clearSearch").addEventListener("click", () => { searchInput.value = ""; $("clearSearch").style.visibility = "hidden"; runSearch(""); });
+function openSearch() {
+  $("searchPanel").classList.add("open");
+  $("searchPanel").scrollIntoView({ behavior:"smooth", block:"start" });
+  setTimeout(() => searchInput.focus(), 250);
+}
+$("headerSearchBtn").addEventListener("click", openSearch);
+$("mobileSearchBtn").addEventListener("click", e => { e.preventDefault(); openSearch(); });
+$("profileBtn").addEventListener("click", () => scrollToSection("watchlist"));
+
+document.querySelectorAll("[data-scroll]").forEach(btn => btn.addEventListener("click", () => {
+  const rail = $(btn.dataset.scroll);
+  if (rail) rail.scrollBy({ left: btn.dataset.dir === "right" ? rail.clientWidth * .8 : -rail.clientWidth * .8, behavior:"smooth" });
+}));
+
+function getHeaderOffset() {
+  const header = document.querySelector(".topbar");
+  return (header ? header.offsetHeight : 72) + 14;
+}
+
+function scrollToSection(id) {
+  const target = document.getElementById(id);
+  if (!target) return;
+  if (id === "home") {
+    $("searchResultsSection").hidden = true;
+    $("homeContent").hidden = false;
+  } else {
+    const homeContent = $("homeContent");
+    if (homeContent && homeContent.hidden) {
+      homeContent.hidden = false;
+      $("searchResultsSection").hidden = true;
+    }
+  }
+  if (id !== "searchPanel") $("searchPanel").classList.remove("open");
+
+  const top = target.getBoundingClientRect().top + window.pageYOffset - getHeaderOffset();
+  window.scrollTo({ top: Math.max(top, 0), behavior: "smooth" });
+  if (history.replaceState) history.replaceState(null, "", `#${id}`);
+  setActiveNav(id);
+}
+
+document.querySelectorAll("[data-nav-link]").forEach(el => {
+  el.addEventListener("click", e => {
+    e.preventDefault();
+    scrollToSection(el.dataset.navLink);
+  });
+});
+
+function setActiveNav(hashOverride) {
+  let hash = (hashOverride || location.hash.replace("#", "") || "home");
+  const navIds = ["home","trending","hollywood","hindiDubbedSection","movies","series","categories","watchlist"];
+  if (!navIds.includes(hash)) {
+    if (["newReleases","topRated","upcoming"].includes(hash)) hash = "trending";
+    else if (["genresSection"].includes(hash)) hash = "movies";
+  }
+  document.querySelectorAll(".nav-link").forEach(a => a.classList.toggle("active", a.dataset.navLink === hash));
+  document.querySelectorAll(".mobile-nav-link[data-nav-link]").forEach(a => a.classList.toggle("active", a.dataset.navLink === hash));
+}
+
+const spySections = ["home","trending","newReleases","movies","hollywood","hindiDubbedSection","topRated","upcoming","series","categories","genresSection","watchlist"]
+  .map(id => document.getElementById(id)).filter(Boolean);
+function onScrollSpy() {
+  const offset = getHeaderOffset() + 40;
+  let current = "home";
+  spySections.forEach(sec => {
+    if (sec.getBoundingClientRect().top <= offset) current = sec.id;
+  });
+  setActiveNav(current);
+}
+let spyTicking = false;
+window.addEventListener("scroll", () => {
+  if (!spyTicking) {
+    window.requestAnimationFrame(() => { onScrollSpy(); spyTicking = false; });
+    spyTicking = true;
+  }
+}, { passive:true });
+
+window.addEventListener("hashchange", () => setActiveNav());
+
+document.querySelectorAll("[data-quick]").forEach(btn => btn.addEventListener("click", async () => {
+  document.querySelectorAll("[data-quick]").forEach(x => x.classList.toggle("selected", x === btn));
+  const mode = btn.dataset.quick;
+  $("homeContent").hidden = false;
+  $("searchResultsSection").hidden = true;
+  if (mode === "all") { scrollToSection("trending"); return; }
+  if (mode === "trending") scrollToSection("trending");
+  if (mode === "bollywood") { scrollToSection("categories"); await showCategory("bollywood"); }
+  if (mode === "south") { scrollToSection("categories"); await showCategory("south"); }
+  if (mode === "hollywood") scrollToSection("hollywood");
+  if (mode === "hindiDubbed") scrollToSection("hindiDubbedSection");
+  if (mode === "webSeries") scrollToSection("series");
+  if (mode === "upcoming") scrollToSection("upcoming");
+}));
+
+async function showCategory(catKey) {
+  const def = CATEGORY_DEFS[catKey];
+  if (!def) return;
+  activeCategory = catKey;
+  document.querySelectorAll(".cat-chip").forEach(c => c.classList.toggle("selected", c.dataset.cat === catKey));
+  const grid = $("categoryGrid");
+  showGridLoading("categoryGrid", `Loading ${def.label} movies…`);
+  try {
+    let items;
+    if (catKey === "hollywood") {
+      // Hollywood category cards also get both English + Hindi Dubbed tags.
+      const data = await api(`/discover/movie?with_original_language=en&region=IN&sort_by=popularity.desc&include_adult=false&vote_count.gte=10`);
+      items = (data.results || []).map(x => ({ ...x, media_type: "movie", __hollywood: true })).filter(x => !isIndian(x));
+    } else if (catKey === "hindiDubbed") {
+      const data = await api(`/discover/movie?with_original_language=en&region=IN&sort_by=popularity.desc&include_adult=false&vote_count.gte=10`);
+      items = (data.results || []).map(x => ({ ...x, media_type: "movie", __dubbed: true })).filter(x => !isIndian(x));
+    } else {
+      const data = await api(`/discover/movie?with_original_language=${def.langs}&sort_by=${def.sort}${def.extra || ""}&region=IN&include_adult=false&vote_count.gte=5`);
+      items = (data.results || []).map(x => ({ ...x, media_type: "movie" })).filter(isIndian);
+    }
+    const seen = new Set(); items = items.filter(x => { const k = x.id; if (seen.has(k)) return false; seen.add(k); return true; });
+    renderGrid("categoryGrid", items, `No ${def.label} movies found right now.`);
+  } catch (err) {
+    grid.innerHTML = `<p class="empty-note">${escapeHtml(err.message)}</p>`;
+  }
+}
+document.querySelectorAll(".cat-chip").forEach(btn => btn.addEventListener("click", () => showCategory(btn.dataset.cat)));
+
+document.querySelectorAll("[data-genre]").forEach(btn => btn.addEventListener("click", async () => {
+  $("searchResultsSection").hidden = false;
+  $("homeContent").hidden = true;
+  $("searchHeading").textContent = `${btn.firstChild.textContent.trim()} Movies`;
+  $("searchCount").textContent = "";
+  showGridLoading("searchResults", "Finding titles…");
+  scrollToSection("searchResultsSection");
+  try {
+    const data = await api(`/discover/movie?with_genres=${btn.dataset.genre}&sort_by=popularity.desc&region=IN&with_original_language=hi|ta|te|ml|kn|bn|mr|pa|en`);
+    let items = (data.results || []).map(x => ({ ...x, media_type: "movie" }));
+    $("searchCount").textContent = `${items.length} titles`;
+    renderGrid("searchResults", items, "No movies found in this genre.");
+  } catch (err) { $("searchResults").innerHTML = `<p class="empty-note">${escapeHtml(err.message)}</p>`; }
+}));
+
+// Indian movies released in the last 30 days are pinned to the top of Trending.
+// Upcoming movies move into this recent-release list on their India release date.
+// TMDB is checked on page load and again after local midnight while the page stays open.
+function indiaToday() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone:"Asia/Kolkata", year:"numeric", month:"2-digit", day:"2-digit" }).format(new Date());
+}
+
+async function refreshReleaseDayMovies(baseTrending = []) {
+  const today = indiaToday();
+  // Keep the latest 30 days of Indian theatrical releases at the very top.
+  // Fetch multiple TMDB pages so popular releases from the whole period are included.
+  const sinceDate = new Date(`${today}T00:00:00Z`);
+  sinceDate.setUTCDate(sinceDate.getUTCDate() - 29);
+  const from = sinceDate.toISOString().slice(0, 10);
+  try {
+    const pages = await Promise.all([1, 2, 3].map(page =>
+      api(`/discover/movie?with_original_language=hi|ta|te|ml|kn|bn|mr|pa&region=IN&include_adult=false&primary_release_date.gte=${from}&primary_release_date.lte=${today}&sort_by=primary_release_date.desc&page=${page}`)
+    ));
+    const recent = pages.flatMap(data => data.results || [])
+      .filter(item => isIndian(item) && item.release_date && item.release_date >= from && item.release_date <= today && item.poster_path)
+      .map(item => ({
+        ...item,
+        media_type: "movie",
+        __recentRelease: true,
+        __releaseDay: item.release_date === today
+      }))
+      .sort((a, b) => new Date(b.release_date) - new Date(a.release_date));
+
+    const recentIds = new Set(recent.map(item => Number(item.id)));
+    const merged = [...recent, ...(baseTrending || []).filter(item => !recentIds.has(Number(item.id)))];
+    renderRail("trendingRail", merged);
+    return merged;
+  } catch (err) {
+    console.warn("Could not refresh recent Indian releases:", err);
+    return baseTrending;
+  }
+}
+
+async function refreshUpcomingMovies() {
+  const today = indiaToday();
+  try {
+    const data = await api(`/discover/movie?with_original_language=hi|ta|te|ml|kn|bn|mr|pa&region=IN&include_adult=false&primary_release_date.gte=${today}&sort_by=popularity.desc`);
+    const items = (data.results || [])
+      .filter(item => isIndian(item) && item.release_date && item.release_date > today)
+      .map(item => ({ ...item, media_type:"movie", __upcoming:true }))
+      .sort((a,b) => new Date(a.release_date) - new Date(b.release_date));
+    renderRail("upcomingRail", items);
+  } catch (err) {
+    const el = $("upcomingRail");
+    if (el) el.innerHTML = `<p class="empty-note">${escapeHtml(err.message)}</p>`;
+  }
+}
+
+// Curated upcoming titles for the 10-slide hero. Posters and descriptions are always loaded from TMDB.
+async function loadUpcomingHeroMovies() {
+  const today = indiaToday();
+  const picks = [
+    "Maatrubhumi: May War Rest in Peace",
+    "Eetha",
+    "Vrushakarma",
+    "Avengers: Doomsday",
+    "Dune: Part Three",
+    "King",
+    "Jumanji: Open World",
+    "The Angry Birds Movie 3",
+    "Golmaal 5",
+    "Love & War"
+  ];
+  const found = await Promise.all(picks.map(async (query, order) => {
+    try {
+      const data = await api(`/search/movie?query=${encodeURIComponent(query)}&include_adult=false&region=IN`);
+      const results = (data.results || []).filter(x => x.poster_path && (!x.release_date || x.release_date >= today));
+      const norm = value => String(value || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+      const wanted = norm(query);
+      const item = results.sort((a,b) => {
+        const score = x => [x.title,x.original_title].some(t => norm(t) === wanted) ? 3 : [x.title,x.original_title].some(t => norm(t).includes(wanted) || wanted.includes(norm(t))) ? 2 : 0;
+        return score(b)-score(a) || Number(b.popularity || 0)-Number(a.popularity || 0);
+      })[0];
+      return item ? { ...item, media_type:"movie", __heroUpcoming:true, __heroOrder:order } : null;
+    } catch (error) {
+      console.warn(`Could not load hero title: ${query}`, error);
+      return null;
+    }
+  }));
+  const unique = new Map();
+  found.filter(Boolean).sort((a,b) => a.__heroOrder-b.__heroOrder).forEach(item => unique.set(Number(item.id), item));
+
+  // Fill any titles not yet listed in TMDB with its India upcoming feed.
+  if (unique.size < 10) {
+    try {
+      const data = await api(`/discover/movie?region=IN&include_adult=false&primary_release_date.gte=${today}&sort_by=popularity.desc&page=1`);
+      (data.results || []).filter(x => x.poster_path && x.release_date >= today).forEach(x => {
+        if (unique.size < 10 && !unique.has(Number(x.id))) unique.set(Number(x.id), { ...x, media_type:"movie", __heroUpcoming:true });
+      });
+    } catch (error) { console.warn("Could not fill upcoming hero slides:", error); }
+  }
+  return [...unique.values()].slice(0,10);
+}
+
+function scheduleDailyMovieRefresh(getTrending) {
+  const now = new Date();
+  const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 5, 0);
+  const delay = Math.max(1000, nextMidnight.getTime() - now.getTime());
+  setTimeout(async () => {
+    const updatedTrending = await refreshReleaseDayMovies(getTrending());
+    await refreshUpcomingMovies();
+    const updatedHero = await loadUpcomingHeroMovies();
+    if (updatedHero.length) renderHero(updatedHero);
+    scheduleDailyMovieRefresh(() => updatedTrending);
+  }, delay);
+}
+
+async function startApp() {
+  renderWatchlist();
+  renderRecent();
+
+  const trending = await loadIndianDiscover(
+    "with_original_language=hi|ta|te|ml|kn|bn|mr|pa&sort_by=popularity.desc&region=IN&include_adult=false",
+    "trendingRail", "movie"
+  );
+  let currentTrending = await refreshReleaseDayMovies(trending);
+  scheduleDailyMovieRefresh(() => currentTrending);
+
+  const twoMonthsAgo = new Date(Date.now() - 60*24*3600*1000).toISOString().slice(0,10);
+  loadIndianDiscover(
+    `with_original_language=hi|ta|te|ml|kn|bn|mr|pa&sort_by=popularity.desc&region=IN&include_adult=false&primary_release_date.gte=${twoMonthsAgo}`,
+    "newReleasesRail", "movie"
+  );
+
+  loadIndianDiscover(
+    "with_original_language=hi|ta|te|ml|kn|bn|mr|pa&sort_by=popularity.desc&region=IN&include_adult=false&vote_count.gte=20",
+    "popularRail", "movie"
+  );
+
+  loadHollywoodIndia("hollywoodRail");
+  loadHindiDubbed("hindiDubbedRail");
+
+  loadIndianDiscover(
+    "with_original_language=hi|ta|te|ml|kn|bn|mr|pa&sort_by=vote_average.desc&region=IN&include_adult=false&vote_count.gte=100",
+    "topRatedRail", "movie"
+  );
+
+  refreshUpcomingMovies();
+
+  loadIndianDiscover(
+    "with_original_language=hi|ta|te|ml|kn|bn|mr|pa&sort_by=popularity.desc&include_adult=false",
+    "seriesRail", "tv"
+  );
+
+  const heroUpcoming = await loadUpcomingHeroMovies();
+  if (heroUpcoming.length) {
+    renderHero(heroUpcoming);
+  } else if (trending.length) {
+    renderHero(trending);
+  }
+
+  if (location.hash) {
+    const id = location.hash.replace("#","");
+    setTimeout(() => scrollToSection(id), 350);
+  } else {
+    setActiveNav("home");
+  }
+}
+startApp();
+  </script>
+</body>
+</html>
